@@ -1,8 +1,9 @@
 import { motion, MotionConfig } from "framer-motion";
 import { FiShield, FiCreditCard, FiServer, FiLayout } from "react-icons/fi";
-import SectionHeading from "./SectionHeading";
+import SectionHeading, { Accent } from "./SectionHeading";
 import { personalInfo } from "../data/personalInfo";
 
+// maps the "icon" names used in personalInfo.js to real icons
 const ICONS = {
   shield: FiShield,
   card: FiCreditCard,
@@ -24,18 +25,28 @@ export default function About() {
     <MotionConfig reducedMotion="user">
       <section
         id="about"
-        className="relative border-t border-stone-200 px-4 py-24 dark:border-neutral-900 sm:px-6 lg:py-32"
+        className="relative border-t border-line px-4 py-24 sm:px-6 lg:py-32"
       >
         <div className="mx-auto max-w-6xl">
-          <SectionHeading index="01" label="about" title="About me" />
+          <SectionHeading
+            index="01"
+            label="about"
+            title={
+              <>
+                About <Accent>me</Accent>
+              </>
+            }
+          />
 
           <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
             {/* ---------- bio ---------- */}
             <motion.div {...reveal()} className="space-y-5">
-              {about.map((paragraph) => (
+              {about.map((paragraph, i) => (
                 <p
                   key={paragraph}
-                  className="text-base leading-relaxed text-stone-700 dark:text-neutral-400 sm:text-lg"
+                  className={`text-xl font-medium leading-snug tracking-tight sm:text-2xl ${
+                    i === 0 ? "text-fg" : "text-muted"
+                  }`}
                 >
                   {paragraph}
                 </p>
@@ -43,23 +54,18 @@ export default function About() {
             </motion.div>
 
             {/* ---------- quick facts ---------- */}
-            <motion.aside
-              {...reveal(0.15)}
-              className="h-fit rounded-2xl border border-stone-300 bg-stone-50 p-6 dark:border-neutral-800 dark:bg-neutral-950"
-            >
-              <h3 className="text-base font-bold text-stone-950 dark:text-white">
-                Quick facts
-              </h3>
-              <dl className="mt-3 divide-y divide-stone-200 dark:divide-neutral-800">
+            <motion.aside {...reveal(0.15)} className="card-3d h-fit p-6">
+              <h3 className="text-base font-bold text-fg">Quick facts</h3>
+              <dl className="mt-3 divide-y divide-line-strong">
                 {facts.map(({ label, value }) => (
                   <div
                     key={label}
                     className="flex items-baseline justify-between gap-4 py-3"
                   >
-                    <dt className="font-mono text-xs uppercase tracking-widest text-stone-500 dark:text-neutral-500">
+                    <dt className="font-mono text-xs uppercase tracking-widest text-muted">
                       {label}
                     </dt>
-                    <dd className="text-right text-sm font-semibold text-stone-900 dark:text-white">
+                    <dd className="text-right text-sm font-semibold text-fg">
                       {value}
                     </dd>
                   </div>
@@ -76,15 +82,13 @@ export default function About() {
                 <motion.div
                   key={title}
                   {...reveal(i * 0.1)}
-                  className="group rounded-2xl border border-stone-300 bg-white p-6 transition-colors hover:border-stone-900 dark:border-neutral-800 dark:bg-neutral-950 dark:hover:border-white"
+                  className="group card-3d p-6"
                 >
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-stone-900 text-white transition-transform group-hover:-rotate-6 dark:bg-white dark:text-black">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-fg text-canvas transition-transform group-hover:-rotate-6">
                     {Icon && <Icon size={20} />}
                   </span>
-                  <h3 className="mt-4 text-base font-bold text-stone-950 dark:text-white">
-                    {title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-stone-600 dark:text-neutral-400">
+                  <h3 className="mt-4 text-base font-bold text-fg">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-body">
                     {text}
                   </p>
                 </motion.div>
