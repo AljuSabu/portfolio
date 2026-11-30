@@ -43,11 +43,11 @@ function App() {
           <section
             key={id}
             id={id}
-            className="flex min-h-screen items-center justify-center border-b border-stone-200 dark:border-neutral-800"
+            className="flex min-h-screen items-center justify-center border-t border-line"
           >
-            <h2 className="text-4xl font-extrabold capitalize">
+            <h2 className="text-4xl font-bold capitalize tracking-tight">
               {id}{" "}
-              <span className="font-mono text-sm font-normal text-stone-500 dark:text-neutral-500">
+              <span className="font-mono text-sm font-normal text-muted">
                 (temporary)
               </span>
             </h2>
