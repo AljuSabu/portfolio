@@ -75,17 +75,17 @@ const item = {
 
 /* ---------- shared styles ---------- */
 const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-black";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas";
 
 // the ONE blue button on the page
 const primaryBtn = `group inline-flex items-center gap-2 rounded-full border-2 border-blue-600 bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/30 transition-all hover:border-blue-500 hover:bg-blue-500 active:bg-blue-700 sm:text-base ${focusRing}`;
 
 // bold outline that inverts on hover
-const secondaryBtn = `inline-flex items-center gap-2 rounded-full border-2 border-stone-900 px-6 py-3 text-sm font-semibold text-stone-900 transition-colors hover:bg-stone-900 hover:text-white dark:border-white dark:text-white dark:hover:bg-white dark:hover:text-black sm:text-base ${focusRing}`;
+const secondaryBtn = `inline-flex items-center gap-2 rounded-full border-2 border-fg px-6 py-3 text-sm font-semibold text-fg transition-colors hover:bg-fg hover:text-canvas sm:text-base ${focusRing}`;
 
-const textBtn = `inline-flex items-center gap-2 rounded-full px-3 py-3 text-sm font-medium text-stone-600 transition-colors hover:text-stone-950 dark:text-neutral-400 dark:hover:text-white ${focusRing}`;
+const textBtn = `inline-flex items-center gap-2 rounded-full px-3 py-3 text-sm font-medium text-body transition-colors hover:text-fg ${focusRing}`;
 
-const socialBtn = `inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-300 bg-white text-stone-700 transition-colors hover:border-stone-900 hover:bg-stone-900 hover:text-white dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-300 dark:hover:border-white dark:hover:bg-white dark:hover:text-black ${focusRing}`;
+const socialBtn = `inline-flex h-10 w-10 items-center justify-center rounded-full border border-line-strong bg-canvas text-body transition-colors hover:border-fg hover:bg-fg hover:text-canvas ${focusRing}`;
 
 /* ---------- component ---------- */
 export default function Hero() {
@@ -123,14 +123,12 @@ export default function Hero() {
           <motion.div variants={container} initial="hidden" animate="show">
             <motion.h1
               variants={item}
-              className="text-5xl font-extrabold leading-[1.05] tracking-tighter sm:text-6xl lg:text-7xl"
+              className="text-5xl font-bold leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-7xl"
             >
-              <span className="block text-stone-500 dark:text-neutral-500">
-                Hi, I'm
+              <span className="block font-accent text-[1.1em] font-normal italic tracking-normal text-muted">
+                Hi, I’m
               </span>
-              <span className="block text-stone-950 dark:text-white">
-                {name}
-              </span>
+              <span className="block text-fg">{name}</span>
             </motion.h1>
 
             <motion.div variants={item} className="mt-5">
@@ -138,7 +136,7 @@ export default function Hero() {
               <span className="sr-only">{roles.join(", ")}</span>
               <p
                 aria-hidden="true"
-                className="flex min-h-12 items-start font-mono text-base text-stone-700 dark:text-neutral-300 sm:min-h-8 sm:text-xl"
+                className="flex min-h-12 items-start font-mono text-base text-body sm:min-h-8 sm:text-xl"
               >
                 <span className="mr-2 text-blue-600 dark:text-blue-400">
                   &gt;
@@ -152,7 +150,7 @@ export default function Hero() {
 
             <motion.p
               variants={item}
-              className="mt-6 max-w-xl text-base leading-relaxed text-stone-700 dark:text-neutral-400 sm:text-lg"
+              className="mt-6 max-w-xl text-base leading-relaxed text-body sm:text-lg"
             >
               {intro}
             </motion.p>
@@ -186,7 +184,7 @@ export default function Hero() {
               variants={item}
               className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4"
             >
-              <span className="inline-flex items-center gap-2 text-sm text-stone-600 dark:text-neutral-400">
+              <span className="inline-flex items-center gap-2 text-sm text-muted">
                 <FiMapPin size={16} />
                 {location}
               </span>
@@ -231,7 +229,7 @@ export default function Hero() {
               aria-hidden="true"
               className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-stone-300/70 blur-2xl dark:bg-white/10"
             />
-            <div className="relative aspect-4/5 overflow-hidden rounded-3xl border border-stone-300 bg-stone-100 shadow-2xl shadow-black/15 dark:border-neutral-700 dark:bg-neutral-950 dark:shadow-black">
+            <div className="card-3d relative aspect-4/5 overflow-hidden rounded-3xl">
               {PROFILE_IMAGE ? (
                 <img
                   src={PROFILE_IMAGE}
@@ -239,10 +237,10 @@ export default function Hero() {
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-stone-100 text-stone-400 dark:bg-neutral-900 dark:text-neutral-600">
+                <div className="flex h-full w-full flex-col items-center justify-center gap-3 text-faint">
                   <FiUser size={72} />
                   <span className="font-mono text-xs">
-                    photo goes here
+                    your photo goes here
                   </span>
                 </div>
               )}
@@ -255,17 +253,17 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.9, ease: "easeOut" }}
-          className="mx-auto mt-16 grid w-full max-w-3xl grid-cols-3 divide-x divide-stone-300 rounded-2xl border border-stone-300 bg-stone-50 py-5 dark:divide-neutral-800 dark:border-neutral-800 dark:bg-neutral-950"
+          className="card-3d mx-auto mt-16 grid w-full max-w-3xl grid-cols-3 divide-x divide-line-strong py-5"
         >
           {stats.map(({ value, label }) => (
             <div
               key={label}
               className="flex flex-col items-center gap-1 px-2 text-center"
             >
-              <span className="text-xl font-extrabold text-stone-950 dark:text-white sm:text-2xl">
+              <span className="text-xl font-bold tracking-tight text-fg sm:text-2xl">
                 {value}
               </span>
-              <span className="font-mono text-[10px] uppercase tracking-widest text-stone-500 dark:text-neutral-500 sm:text-xs">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-muted sm:text-xs">
                 {label}
               </span>
             </div>
