@@ -120,4 +120,21 @@ export const personalInfo = {
       ],
     },
   ],
+
+  // ----- Contact + Footer -----
+  phone: "+91 8590183665",
+  phoneHref: "tel:+918590183665",
+  timezone: "Asia/Kolkata",
+  timezoneLabel: "IST",
+  contact: {
+    headline: ["Still scrolling?", "We need to"],
+    headlineAccent: "talk.",
+    lines: [
+      "Hiring for a frontend role?",
+      "Got a project in mind?",
+      "Just want to say hi?",
+    ],
+    note: "Every good project starts with a message.",
+    noteAccent: "Send me one.",
+  },
 };
