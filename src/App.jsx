@@ -3,9 +3,12 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/Skills";
+import Closer from "./components/Closer";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 
 // Temporary placeholder sections
-const SECTIONS = ["projects", "education", "contact"];
+const SECTIONS = ["projects", "education"];
 
 function App() {
   const [isDark, setIsDark] = useState(() => {
@@ -53,7 +56,12 @@ function App() {
             </h2>
           </section>
         ))}
+
+        <Closer />
+        <Contact />
       </main>
+
+      <Footer />
     </div>
   );
 }
