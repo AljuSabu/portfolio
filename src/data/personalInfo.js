@@ -137,4 +137,79 @@ export const personalInfo = {
     note: "Every good project starts with a message.",
     noteAccent: "Send me one.",
   },
+
+  // ----- Projects (Step 8) -----
+  // image: file name (without extension) inside src/assets/projects/, e.g. "vibra" for vibra.png
+  // demo / github: paste the real URLs; an empty string hides that button
+  projects: [
+    {
+      title: "Vibra",
+      subtitle: "Music Streaming Web App",
+      description:
+        "A music streaming app built with Next.js App Router and TypeScript, with a custom audio player, search with category filters and a liked-songs library. The Jamendo API is called through Next.js API routes, so the client ID stays server-side.",
+      tech: [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS 4",
+        "Jamendo API",
+        "Context API",
+      ],
+      image: "vibra",
+      demo: "https://music-player-iota-eight-91.vercel.app/",
+      github: "https://github.com/AljuSabu/MusicPlayer",
+    },
+    {
+      title: "EcomApp",
+      subtitle: "Full Stack E-Commerce Platform",
+      description:
+        "A MERN e-commerce platform with JWT authentication, role-based access, cart, wishlist and Razorpay checkout. RESTful APIs serve customer and admin workflows, with responsive dashboards for inventory and collection management.",
+      tech: [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "JWT",
+        "Razorpay",
+        "Tailwind CSS",
+      ],
+      image: "ecomapp",
+      demo: "https://ecom-app-teal.vercel.app/",
+      github: "https://github.com/AljuSabu/EcomApp",
+    },
+    {
+      title: "Lumina Store",
+      subtitle: "MERN E-Commerce with Payment Gateway",
+      description:
+        "A MERN store with a cart and secure Razorpay payments. Backend APIs handle order creation and payment verification, and React Context manages state and cart totals. The frontend runs on Vercel and the backend on Render.",
+      tech: [
+        "React.js",
+        "Express.js",
+        "Node.js",
+        "Razorpay API",
+        "Tailwind CSS",
+        "Framer Motion",
+      ],
+      image: "lumina",
+      demo: "https://payment-gateway-pearl.vercel.app/",
+      github: "https://github.com/AljuSabu/Payment_Gateway",
+    },
+    {
+      title: "AutoElite",
+      subtitle: "Luxury Car Showcase Platform",
+      note: "Frontend only",
+      description:
+        "A responsive car showcase with advanced search, brand filtering and protected routes, plus admin dashboard interfaces built on a scalable component architecture. Framer Motion adds animations and page transitions.",
+      tech: [
+        "React.js",
+        "React Router DOM",
+        "Tailwind CSS",
+        "Framer Motion",
+        "Context API",
+      ],
+      image: "autoelite",
+      demo: "https://al-react-router.netlify.app/",
+      github: "https://github.com/AljuSabu/AutoElite",
+    },
+  ],
 };
