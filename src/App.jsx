@@ -4,12 +4,10 @@ import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
+import Education from "./components/Education";
 import Closer from "./components/Closer";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-
-// Temporary placeholder sections
-const SECTIONS = ["education"];
 
 function App() {
   const [isDark, setIsDark] = useState(() => {
@@ -45,22 +43,10 @@ function App() {
 
         <Projects />
 
-        {SECTIONS.map((id) => (
-          <section
-            key={id}
-            id={id}
-            className="flex min-h-screen items-center justify-center border-t border-line"
-          >
-            <h2 className="text-4xl font-bold capitalize tracking-tight">
-              {id}{" "}
-              <span className="font-mono text-sm font-normal text-muted">
-                (temporary)
-              </span>
-            </h2>
-          </section>
-        ))}
+        <Education />
 
         <Closer />
+
         <Contact />
       </main>
 
