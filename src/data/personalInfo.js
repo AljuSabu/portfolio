@@ -138,9 +138,7 @@ export const personalInfo = {
     noteAccent: "Send me one.",
   },
 
-  // ----- Projects (Step 8) -----
-  // image: file name (without extension) inside src/assets/projects/, e.g. "vibra" for vibra.png
-  // demo / github: paste the real URLs; an empty string hides that button
+  // ----- Projects -----
   projects: [
     {
       title: "Vibra",
@@ -212,4 +210,28 @@ export const personalInfo = {
       github: "https://github.com/AljuSabu/AutoElite",
     },
   ],
+
+  // ----- Education -----
+  education: {
+    degree: {
+      period: "2020 - 2023",
+      title: "B.Sc. Computer Science",
+      institution: "Sree Sankara Vidyapeetom College, Valayanchirangara",
+    },
+    certification: {
+      title: "React Full Stack Development",
+      issuer: "Unique Occassio Tech Private Limited",
+      year: "2026",
+      topics: [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Tailwind CSS",
+        "REST APIs",
+        "Authentication",
+        "Full Stack Development",
+      ],
+    },
+  },
 };

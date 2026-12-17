@@ -11,8 +11,6 @@ import {
 import SectionHeading, { Accent } from "./SectionHeading";
 import { personalInfo } from "../data/personalInfo";
 
-// Loads every image in src/assets/projects/ at build time.
-// A missing file does NOT break the build, that card just shows the placeholder.
 const imageModules = import.meta.glob(
   "../assets/projects/*.{png,jpg,jpeg,webp}",
   {
