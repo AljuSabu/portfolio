@@ -3,12 +3,13 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/Skills";
+import Projects from "./components/Projects";
 import Closer from "./components/Closer";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
 // Temporary placeholder sections
-const SECTIONS = ["projects", "education"];
+const SECTIONS = ["education"];
 
 function App() {
   const [isDark, setIsDark] = useState(() => {
@@ -41,6 +42,8 @@ function App() {
         <About />
 
         <Skills />
+
+        <Projects />
 
         {SECTIONS.map((id) => (
           <section
